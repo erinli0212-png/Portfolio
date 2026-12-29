@@ -1,0 +1,98 @@
+/* About page. Shared sidebar, footer and colours live in styles.css */
+
+.about .sidebar::after { bottom: 331px; }
+
+.about main { padding: 221px 0 284px 87px; }
+
+/* Intro */
+.intro { position: relative; height: 361px; }
+.intro-text { width: 455px; color: #b3b6d6; font: 15px/20px Sarabun, sans-serif; }
+.intro-text p { margin-bottom: 20px; }
+.intro-text b { color: #fff; font-weight: 400; }
+.intro-social { position: absolute; top: 284px; left: -1px; }
+.intro-social a { position: absolute; top: -4px; bottom: -4px; width: 26px; }
+.intro-social a:nth-of-type(1) { left: -1px; }
+.intro-social a:nth-of-type(2) { left: 28px; }
+.intro-social a:nth-of-type(3) { left: 57px; }
+.intro-text .open { position: absolute; top: 336px; margin: 0; color: #fff; font: 15px "Mukta Vaani", sans-serif; }
+.portrait { position: absolute; top: 0; left: 789px; width: 239px; height: 285px; border-radius: 5px; background: var(--placeholder); }
+
+/* Experience: each role and date is centred on its logo */
+.experience { position: relative; height: 231px; margin-top: 66px; padding: 0; list-style: none; font: 15px/20px Sarabun, sans-serif; }
+.experience li > * { position: absolute; }
+.experience img { left: -11px; width: 45px; height: 45px; border-radius: 6px; object-fit: cover; }
+.experience span { left: 77px; }
+.experience time { left: 766px; font-family: Nokora, "Noto Sans", sans-serif; }
+.experience li:nth-child(1) { --row: 0; }
+.experience li:nth-child(2) { --row: 1; }
+.experience li:nth-child(3) { --row: 2; }
+.experience li:nth-child(4) { --row: 3; }
+.experience img { top: calc(var(--row) * 62px); }
+.experience span { top: calc(var(--row) * 62px + 12.5px); }
+.experience time { top: calc(var(--row) * 62px + 12.5px); }
+.experience li:nth-child(3) img { top: 125.5px; width: 42px; height: 42px; border-radius: 0; }
+.experience li:nth-child(4) img { top: 184.5px; left: -14px; width: 48px; height: 48px; }
+
+/* What's in my bag */
+.bag { position: relative; width: 712px; height: 608px; margin: 120px 0 0 -25px; }
+.bag-list { position: absolute; top: 43.36px; left: 396px; color: var(--sky); font: 19.669px/21px Muna, "Noto Sans", sans-serif; }
+.bag-list h2 { font: inherit; }
+.bag-list ol { padding-left: 29.5px; }
+.item { position: absolute; filter: drop-shadow(0 2.622px 1.311px #00000040); }
+.item img { position: absolute; max-width: none; }
+.item:has(img) { clip-path: inset(0); }
+.sketchbook { left: 15.73px; top: 25px; width: 287.816px; height: 191.44px; }
+.sketchbook img { left: -10.12%; top: -26.36%; width: 120.24%; height: 154.85%; }
+.airpods { left: 15.98px; top: 235.4px; width: 92.768px; height: 83.942px; }
+.airpods img { left: -26.43%; top: -61.45%; width: 155.6%; height: 220.79%; }
+.glasses { left: 160px; top: 232.83px; width: 231.433px; height: 92.442px; }
+.glasses img { left: -3.12%; top: -153.77%; width: 105.95%; height: 319.34%; }
+.laptop { left: 0; top: 324.57px; width: 385.445px; height: 283.269px; }
+.laptop img { left: -14.25%; top: 0; width: 130.65%; height: 100%; }
+.snoopy { left: 291.75px; top: 499.67px; width: 68.103px; height: 80.081px; }
+.snoopy img { left: -26.13%; top: -12.39%; width: 150.25%; height: 127.78%; }
+.coconut { left: 395.34px; top: 282.66px; width: 118.703px; height: 320.498px; filter: none; }
+.coconut img { left: -93.08%; top: -3.42%; width: 288.46%; height: 106.84%; }
+.polaroid { left: 533.67px; top: 321.99px; width: 86.541px; height: 123.256px; background: #fff; rotate: .21deg; }
+.lip-gloss { left: 644.54px; top: 339.14px; width: 53.857px; height: 139.396px; rotate: .21deg; }
+.lip-gloss img { left: -67.26%; top: 0; width: 229.81%; height: 100%; }
+.camera { left: 524.12px; top: 490.87px; width: 173.61px; height: 108.913px; rotate: -.3deg; }
+.camera img { left: -24.25%; top: -30.6%; width: 147.75%; height: 156.72%; }
+.badge {
+  position: absolute; display: grid; place-items: center; width: 31px; height: 31px;
+  border: 1px solid var(--sky); border-radius: 50%; background: var(--navy); color: var(--sky); font: 13.317px/18px Nokora, "Noto Sans", sans-serif;
+}
+
+/* Photo strip */
+.strip { position: relative; width: 518px; height: 230px; margin: 235px 0 0 228px; }
+.strip > * { position: absolute; }
+.strip-card { left: 16.64px; top: 25px; width: 500.562px; height: 204.193px; border-radius: 5px; background: #fff; box-shadow: 0 2.774px 6.935px #00000040; }
+.photo { width: 157.466px; height: 165.787px; background: #dad9d9; }
+.star-8 { left: 458.19px; top: 1.94px; rotate: 6.09deg; transform-origin: 18.44px 19.97px; }
+.star-9 { left: 1.19px; top: 138.3px; }
+.strip p { left: 411px; top: 201px; color: #314995; font: 10px Muna, "Noto Sans", sans-serif; white-space: nowrap; }
+
+/* Footer sits a few pixels differently from the homepage in Figma */
+.about footer { padding-top: 108px; }
+.about .footer-star { top: -72px; }
+.about .social { margin: 35.5px 2px 0 0; }
+
+/* Phones only (not in the Figma file) */
+@media (max-width: 860px) and (pointer: coarse) {
+  .about .sidebar::after { right: 28px; bottom: 0; width: auto; height: 1px; }
+  .about main { padding: 40px 28px 140px; }
+  .intro { height: auto; }
+  .intro-text { width: auto; }
+  .intro-social, .intro-text .open, .portrait { position: relative; inset: auto; }
+  .intro-text .open { margin: 24px 0 32px; }
+  .experience { height: auto; margin-top: 48px; }
+  .experience li { display: grid; grid-template-columns: 48px 1fr; gap: 0 16px; margin-bottom: 24px; }
+  .experience li > *, .experience li:nth-child(4) img { position: static; }
+  .experience img { grid-row: span 2; }
+  .experience time { color: #b3b6d6; }
+  .bag { width: auto; height: auto; margin: 64px 0 0; }
+  .bag-list { position: static; }
+  .collage { position: relative; width: 712px; height: 608px; margin-top: 24px; zoom: .42; }
+  .strip { margin: 64px 0 0; zoom: .58; }
+  .about footer { padding-top: 190px; }
+}

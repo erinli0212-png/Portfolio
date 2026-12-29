@@ -1,0 +1,119 @@
+:root {
+  --navy: #091222;
+  --mist: #9baabd;
+  --sky: #a7cbf8;
+  --muted: #818181;
+  --placeholder: #d9d9d9;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { width: 1512px; -webkit-font-smoothing: antialiased; background: var(--navy); color: #fff; font: 15px "Mukta Vaani", sans-serif; }
+/* Mini square cursor, in the same blue as the star. The second line is the sharper version for high-resolution screens */
+html {
+  cursor: url("assets/cursor-square.png?v=3") 12 12, auto;
+  cursor: image-set(url("assets/cursor-square.png?v=3") 1x, url("assets/cursor-square@2x.png?v=3") 2x) 12 12, auto;
+}
+a { color: inherit; text-decoration: none; cursor: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+img { display: block; flex: none; }
+
+.page { display: flex; }
+
+/* Sidebar */
+.sidebar { position: relative; flex: none; width: 256px; padding: 45px 28px 0; }
+.sidebar::after {
+  content: ""; position: absolute; top: 28px; right: 0; bottom: 76px;
+  width: 1px; background: var(--sky); opacity: .6;
+}
+.brand { display: flex; align-items: flex-start; gap: 8px; height: 54px; margin-left: -7px; }
+.brand h1 { margin-top: 2px; font: 700 26.411px "Red Rose", sans-serif; }
+.bio { width: 192px; height: 249px; }
+.bio p + p { margin-top: 25px; }
+.role { height: 253px; margin-top: -4px; font-size: 20px; white-space: nowrap; }
+.side-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: var(--muted); }
+.side-nav a { transition: color .2s; }
+.side-nav a:hover, .side-nav [aria-current] { color: #fff; }
+.bars { margin-top: 48px; }
+.bars i { display: block; height: 4px; border-radius: 20px; background: var(--sky); }
+.bars i:nth-child(1) { width: 59px; }
+.bars i:nth-child(2) { width: 46px; height: 3px; margin: 25px 0; }
+.bars i:nth-child(3) { width: 36px; }
+
+/* Main */
+main { flex: 1; min-width: 0; padding: 0 45px 222px 44px; }
+/* The star bounces around the hero like the DVD screensaver. It starts from its Figma spot,
+   and the two timings are chosen so it passes close to all four corners within 3 minutes */
+.hero { position: relative; container-type: size; height: 487px; margin: 0 -45px 0 -44px; overflow: hidden; }
+/* Cheetah running in front of the star (drawn by cheetah-name.js) */
+.cheetah { position: absolute; left: 50%; top: 50%; width: 860px; max-width: 86%; aspect-ratio: 1380 / 540; translate: -50% -50%; }
+.hero img { translate: 0 119px; transform: translateX(136px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero img {
+    animation: star-x 12s -1.478s linear infinite alternate, star-y 3.9s -1.336s linear infinite alternate;
+  }
+}
+@keyframes star-x { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 100%)); } }
+@keyframes star-y { from { translate: 0 0; } to { translate: 0 calc(100cqh - 100%); } }
+.work { display: grid; gap: 28px; }
+.row { display: flex; align-items: flex-start; gap: 21px; }
+.row + .row { gap: 32px; }
+.card { min-width: 0; border-radius: 5px; background: var(--placeholder); overflow: hidden; }
+.card-1 { flex: 510 1 0; aspect-ratio: 510 / 353; }
+.card-2 { flex: 636 1 0; aspect-ratio: 636 / 353; }
+.card-3 { flex: 670 1 0; aspect-ratio: 670 / 416; }
+.card-4 { flex: 465 1 0; aspect-ratio: 465 / 645; }
+
+/* "Case Study" label above the cursor (moved by site.js) */
+.cursor-label {
+  position: fixed; top: 0; left: 0; z-index: 10; padding: 4px 12px;
+  border-radius: 5px; background: var(--sky); color: var(--navy);
+  font: 14px "Mukta Vaani", sans-serif; white-space: nowrap; pointer-events: none;
+  opacity: 0; scale: .8; transform-origin: bottom; transition: opacity .15s, scale .15s;
+}
+.cursor-label.visible { opacity: 1; scale: 1; }
+
+/* Footer */
+footer {
+  position: relative; display: flex; justify-content: flex-end;
+  height: 341px; padding: 105px 86px 0 0;
+  background: var(--mist); color: var(--navy); font-size: 20px;
+}
+.footer-star { position: absolute; top: -75px; left: 73px; }
+.footer-nav { display: flex; flex-direction: column; align-items: flex-start; width: 307px; }
+.footer-nav a:hover { text-decoration: underline; }
+.connect { width: 116px; white-space: nowrap; }
+.social { display: flex; justify-content: flex-end; gap: 14px; margin-top: 40px; }
+.social a { transition: opacity .2s; }
+.social a:hover { opacity: .65; }
+
+/* Soft blur when switching pages. The sidebar only softens, so its words stay readable. site.js adds "leaving" just before moving to the next page */
+@media (prefers-reduced-motion: no-preference) {
+  main, footer { animation: blur-in .22s ease-out backwards; }
+  .sidebar > * { animation: soften-in .22s ease-out backwards; }
+  .leaving .sidebar > * { animation: soften-out .12s ease-in forwards; }
+  .leaving main, .leaving footer { animation: blur-out .12s ease-in forwards; }
+}
+@keyframes blur-out { to { opacity: 0; filter: blur(5px); } }
+@keyframes blur-in { from { opacity: 0; filter: blur(5px); } }
+@keyframes soften-out { to { opacity: .75; filter: blur(1.5px); } }
+@keyframes soften-in { from { opacity: .75; filter: blur(1.5px); } }
+
+/* Phones only (not in the Figma file). Computers always get the Figma layout. */
+@media (max-width: 860px) and (pointer: coarse) {
+  body { width: auto; }
+  .page { display: block; }
+  .sidebar { width: auto; padding-bottom: 32px; }
+  .sidebar::after { top: auto; bottom: 0; left: 28px; right: 28px; width: auto; height: 1px; }
+  .bio { width: auto; max-width: 420px; height: auto; margin-bottom: 28px; }
+  .role { height: auto; margin-bottom: 28px; }
+  .side-nav { flex-direction: row; gap: 24px; }
+  .bars { display: none; }
+  main { padding: 0 28px 140px; }
+  .hero { height: 300px; margin: 0 -28px; }
+  .hero img { width: 72px; height: auto; transform: translateX(28px); }
+  .row, .row + .row { flex-direction: column; gap: 28px; }
+  .card { flex: none; width: 100%; }
+  footer { height: auto; justify-content: space-between; padding: 190px 28px 56px; }
+  .footer-star { left: 28px; }
+  .footer-nav { width: auto; }
+}

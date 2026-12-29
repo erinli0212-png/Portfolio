@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32.6369" height="33.6369" viewBox="0 0 32.6369 33.6369" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 36">
+<g id="Star 6" filter="url(#filter0_f_0_4)">
+<path d="M16.3185 2.81846L18.2276 14.8386L29.8185 16.8185L18.2276 18.7984L16.3185 30.8185L14.4093 18.7984L2.81846 16.8185L14.4093 14.8386L16.3185 2.81846Z" fill="#A7CBF8"/>
+</g>
+<g id="Group 35">
+<path id="Star 7" d="M16.3185 2.81846L18.2276 14.8386L29.8185 16.8185L18.2276 18.7984L16.3185 30.8185L14.4093 18.7984L2.81846 16.8185L14.4093 14.8386L16.3185 2.81846Z" fill="#A7CBF8"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="0" y="0" width="32.6369" height="33.6369" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.40923" result="effect1_foregroundBlur_0_4"/>
+</filter>
+</defs>
+</svg>
