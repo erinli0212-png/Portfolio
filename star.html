@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star – Erin Li</title>
+  <meta name="description" content="A stack of photos from Erin Li.">
+  <link rel="icon" href="assets/star-hero.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta+Vaani&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="star.css?v=1">
+</head>
+<body class="star-page">
+  <script src="site.js?v=18"></script>
+  <a class="back" href="about.html">← ABOUT</a>
+  <main>
+    <!-- The photo stack, front photo first. Type each photo's caption between the quotes after data-caption -->
+    <button class="pile" type="button" aria-label="Show the next photo">
+      <span class="shot shot-1" data-caption="preach"><img src="assets/star/photo-1.jpg" alt="Person sitting by a misty lake, with the words: to be ballin you gotta be b-all-in"></span>
+      <span class="shot shot-2" data-caption="one and only mel's diner"><img src="assets/star/photo-2.jpg" alt="Sitting in a red diner booth with a burger and fries"></span>
+      <span class="shot shot-3" data-caption="bts !!!"><img src="assets/star/photo-3.jpg" alt="Three friends in matching jerseys posing in front of a red truck"></span>
+      <span class="shot shot-4" data-caption="1st year dorm larp"><img src="assets/star/photo-4.jpg" alt="Fisheye photo of four friends in a bedroom"></span>
+      <span class="shot shot-5" data-caption=":)"><img src="assets/star/photo-5.jpg" alt="Smiling dog in a blue cap, with the words: quick reminder, u are awesome"></span>
+    </button>
+    <p class="caption" aria-live="polite"></p>
+  </main>
+  <script src="star.js?v=1"></script>
+</body>
+</html>

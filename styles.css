@@ -41,7 +41,7 @@ img { display: block; flex: none; }
 
 /* Main */
 main { flex: 1; min-width: 0; padding: 0 45px 222px 44px; }
-/* The star bounces around the hero like the DVD screensaver. It starts from its Figma spot,
+/* The star bounces around the hero like the DVD screensaver, staying 28px from the top of the page and from the project boxes. It starts from its Figma spot,
    and the two timings are chosen so it passes close to all four corners within 3 minutes */
 .hero { position: relative; container-type: size; height: 487px; margin: 0 -45px 0 -44px; overflow: hidden; }
 /* Cheetah running in front of the star (drawn by cheetah-name.js) */
@@ -49,11 +49,11 @@ main { flex: 1; min-width: 0; padding: 0 45px 222px 44px; }
 .hero img { translate: 0 119px; transform: translateX(136px); }
 @media (prefers-reduced-motion: no-preference) {
   .hero img {
-    animation: star-x 12s -1.478s linear infinite alternate, star-y 3.9s -1.336s linear infinite alternate;
+    animation: star-x 12s -1.478s linear infinite alternate, star-y 3.38s -1.056s linear infinite alternate;
   }
 }
 @keyframes star-x { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 100%)); } }
-@keyframes star-y { from { translate: 0 0; } to { translate: 0 calc(100cqh - 100%); } }
+@keyframes star-y { from { translate: 0 28px; } to { translate: 0 calc(100cqh - 100% - 28px); } }
 .work { display: grid; gap: 28px; }
 .row { display: flex; align-items: flex-start; gap: 21px; }
 .row + .row { gap: 32px; }
