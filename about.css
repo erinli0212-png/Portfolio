@@ -1,43 +1,39 @@
 /* About page. Shared sidebar, footer and colours live in styles.css */
 
-.about .sidebar::after { bottom: 331px; }
-
-.about main { padding: 221px 0 284px 87px; }
+/* Headings in one column, everything else lined up beside them */
+.about main { padding: 72px 88px 200px; color: #b3b6d6; font-size: 18px; line-height: 28px; }
+.about main section { display: grid; grid-template-columns: 200px 1fr; padding: 40px 0 72px; border-top: 1px solid #a7cbf84d; }
+.about main section:first-child { padding-top: 0; border: 0; }
+.about h2 { color: var(--sky); font: 18px/28px "Mukta Vaani", sans-serif; }
+.about h3 { color: #fff; font: 700 52px/1.1 "Red Rose", sans-serif; }
+.about b { color: #fff; font-weight: 400; }
 
 /* Intro */
-.intro { position: relative; height: 361px; }
-.intro-text { width: 455px; color: #b3b6d6; font: 15px/20px Sarabun, sans-serif; }
-.intro-text p { margin-bottom: 20px; }
-.intro-text b { color: #fff; font-weight: 400; }
-.intro-social { position: absolute; top: 284px; left: -1px; }
-.intro-social a { position: absolute; top: -4px; bottom: -4px; width: 26px; }
-.intro-social a:nth-of-type(1) { left: -1px; }
-.intro-social a:nth-of-type(2) { left: 28px; }
-.intro-social a:nth-of-type(3) { left: 57px; }
-.intro-text .open { position: absolute; top: 336px; margin: 0; color: #fff; font: 15px "Mukta Vaani", sans-serif; }
-.portrait { position: absolute; top: 0; left: 789px; width: 239px; height: 285px; border-radius: 5px; background: var(--placeholder); }
+.intro-row { display: flex; justify-content: space-between; gap: 56px; }
+.words { flex: 1; }
+.words p { margin-top: 18px; }
+.words .coop { color: #fff; }
+.nowrap { white-space: nowrap; }
+.about .words .social { justify-content: flex-start; margin: 24px 0 0; }
+.words .social img { filter: brightness(0) invert(1); }
+.face { flex: none; width: 280px; height: 334px; border-radius: 5px; background: var(--placeholder); }
 
-/* Experience: each role and date is centred on its logo */
-.experience { position: relative; height: 231px; margin-top: 66px; padding: 0; list-style: none; font: 15px/20px Sarabun, sans-serif; }
-.experience li > * { position: absolute; }
-.experience img { left: -11px; width: 45px; height: 45px; border-radius: 6px; object-fit: cover; }
-.experience span { left: 77px; }
-.experience time { left: 766px; font-family: Nokora, "Noto Sans", sans-serif; }
-.experience li:nth-child(1) { --row: 0; }
-.experience li:nth-child(2) { --row: 1; }
-.experience li:nth-child(3) { --row: 2; }
-.experience li:nth-child(4) { --row: 3; }
-.experience img { top: calc(var(--row) * 62px); }
-.experience span { top: calc(var(--row) * 62px + 12.5px); }
-.experience time { top: calc(var(--row) * 62px + 12.5px); }
-.experience li:nth-child(3) img { top: 125.5px; width: 42px; height: 42px; border-radius: 0; }
-.experience li:nth-child(4) img { top: 184.5px; left: -14px; width: 48px; height: 48px; }
+/* Experience */
+.jobs { padding: 0; list-style: none; }
+.jobs li { display: flex; align-items: center; gap: 20px; padding: 14px 0; }
+.jobs li + li { border-top: 1px solid #a7cbf826; }
+.jobs li:first-child { padding-top: 0; }
+.jobs img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+.jobs div { flex: 1; line-height: 24px; }
+.jobs b, .jobs span { display: block; }
+.jobs time { white-space: nowrap; font-size: 16px; }
 
 /* What's in my bag */
-.bag { position: relative; width: 712px; height: 608px; margin: 120px 0 0 -25px; }
-.bag-list { position: absolute; top: 43.36px; left: 396px; color: var(--sky); font: 19.669px/21px Muna, "Noto Sans", sans-serif; }
-.bag-list h2 { font: inherit; }
-.bag-list ol { padding-left: 29.5px; }
+.bag-row { position: relative; }
+.bag-names { position: absolute; top: 22px; left: 400px; padding: 0; list-style: none; counter-reset: n; color: var(--sky); font-size: 19px; line-height: 24px; }
+.bag-names li { counter-increment: n; }
+.bag-names li::before { content: counter(n); display: inline-block; width: 1.4em; opacity: .7; }
+.collage { position: relative; width: 712px; height: 608px; margin-left: -15px; }
 .item { position: absolute; filter: drop-shadow(0 2.622px 1.311px #00000040); }
 .item img { position: absolute; max-width: none; }
 .item:has(img) { clip-path: inset(0); }
@@ -64,7 +60,7 @@
 }
 
 /* Photo strip */
-.strip { position: relative; width: 518px; height: 230px; margin: 235px 0 0 228px; }
+.strip { position: relative; width: 518px; height: 230px; margin-left: -10px; zoom: 1.6; }
 .strip > * { position: absolute; }
 .strip-card { left: 16.64px; top: 25px; width: 500.562px; height: 204.193px; border-radius: 5px; background: #fff; box-shadow: 0 2.774px 6.935px #00000040; }
 .photo { width: 157.466px; height: 165.787px; background: #dad9d9; }
@@ -79,20 +75,16 @@
 
 /* Phones only (not in the Figma file) */
 @media (max-width: 860px) and (pointer: coarse) {
-  .about .sidebar::after { right: 28px; bottom: 0; width: auto; height: 1px; }
   .about main { padding: 40px 28px 140px; }
-  .intro { height: auto; }
-  .intro-text { width: auto; }
-  .intro-social, .intro-text .open, .portrait { position: relative; inset: auto; }
-  .intro-text .open { margin: 24px 0 32px; }
-  .experience { height: auto; margin-top: 48px; }
-  .experience li { display: grid; grid-template-columns: 48px 1fr; gap: 0 16px; margin-bottom: 24px; }
-  .experience li > *, .experience li:nth-child(4) img { position: static; }
-  .experience img { grid-row: span 2; }
-  .experience time { color: #b3b6d6; }
-  .bag { width: auto; height: auto; margin: 64px 0 0; }
-  .bag-list { position: static; }
-  .collage { position: relative; width: 712px; height: 608px; margin-top: 24px; zoom: .42; }
-  .strip { margin: 64px 0 0; zoom: .58; }
+  .about main section, .intro-row { display: block; }
+  .about h2 { margin-bottom: 16px; }
+  .about h3 { font-size: 38px; }
+  .face { width: 100%; height: 340px; margin-top: 28px; }
+  .jobs li { flex-wrap: wrap; gap: 4px 16px; }
+  .jobs time { width: 100%; padding-left: 64px; }
+  .collage { margin: 0; zoom: .44; }
+  .bag-names { position: static; margin-top: 20px; columns: 2; column-gap: 12px; font-size: 17px; }
+  .bag-names li { white-space: nowrap; }
+  .strip { margin-left: 0; zoom: .6; }
   .about footer { padding-top: 190px; }
 }
