@@ -1,0 +1,12 @@
+/* Flippable sketchbook in the empty space at the top of the Fun page */
+.sketchbook { position: relative; width: 600px; max-width: 100%; margin: 0 auto; padding-top: 6px; }
+.sketchbook canvas { display: block; width: 100%; aspect-ratio: 3 / 2; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sketchbook.unsupported canvas { display: none; }
+/* Back and Next aren't shown, but keyboards and screen readers can still use them */
+.sketchbook-controls { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sketchbook:has(button:focus-visible) canvas { outline: 2px solid var(--sky); }
+
+/* Phones only */
+@media (max-width: 860px) and (pointer: coarse) {
+  .sketchbook { padding-top: 24px; }
+}

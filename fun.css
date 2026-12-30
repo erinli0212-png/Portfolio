@@ -1,13 +1,17 @@
 /* Fun page. Shared sidebar and colours live in styles.css */
 
 /* Each image has its Figma size and spacing in fun.html, measured from the sidebar line */
-.gallery { position: relative; height: 2646px; padding: 0; }
+/* The sketchbook sits in the empty space at the top */
+.fun main { padding: 0; }
+.gallery { position: relative; height: 2646px; margin-top: -406px; }
+.gallery { pointer-events: none; }
+.gallery img { pointer-events: auto; }
 .gallery img { position: absolute; object-fit: cover; border-radius: 5px; box-shadow: 0 4px 4px #00000040; }
 .gallery [src*="mystical-land"] { object-position: top; }
 .gallery [src*="magazine-cover"] { object-position: bottom; }
 
 /* Phones only (not in the Figma file) */
 @media (max-width: 860px) and (pointer: coarse) {
-  .fun .gallery { display: grid; gap: 14px; height: auto; padding: 40px 28px 140px; }
+  .fun .gallery { display: grid; gap: 14px; height: auto; margin-top: 0; padding: 40px 28px 140px; }
   .gallery img { position: static; width: 100%; height: auto; }
 }
